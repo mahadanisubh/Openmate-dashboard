@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion, useMotionValue, useSpring } from 'motion/react';
-import CausticField from './caustic-field.jsx';
 import Reveal from './reveal.jsx';
 import ScrollWeight from './scroll-weight.jsx';
 import ChatWidget from './chat-widget.jsx';
@@ -83,8 +82,6 @@ export default function Hero({ signedIn = false }) {
   const py = useSpring(useMotionValue(0), { stiffness: 60, damping: 20, mass: 0.6 });
   const imgX = useTransform(px, [-1, 1], [-14, 14]);
   const imgY = useTransform(py, [-1, 1], [-10, 10]);
-  const causticX = useTransform(px, [-1, 1], [20, -20]);
-  const causticY = useTransform(py, [-1, 1], [14, -14]);
 
   const onPointer = (event) => {
     if (reduce) return;
@@ -127,19 +124,6 @@ export default function Hero({ signedIn = false }) {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(10,52,40,0.32)_0%,rgba(16,60,46,0.12)_46%,rgba(15,122,90,0.14)_100%)] mix-blend-multiply"
           aria-hidden="true"
         />
-
-        {/* Caustic light drifting opposite the image — the backdrop's shimmer, so the hero belongs to the page. */}
-        <motion.div className="pointer-events-none absolute inset-0" aria-hidden="true" style={reduce ? undefined : { x: causticX, y: causticY }}>
-          {/* Scaled past the viewport so the counter-drift never exposes an edge. */}
-          <div className="absolute -inset-[8%]">
-            <CausticField className="h-full w-full mix-blend-screen opacity-70" flow={0.35} filmBase={0} filmScale={0.85} rowFade={false} tint={[0.6, 1, 0.85]} />
-          </div>
-        </motion.div>
-
-        {/* A light band over the banner, fading to nothing at both edges so it never reads as a panel sliding. */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="animate-hero-sweep absolute inset-y-[-20%] left-0 w-1/3 bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.14)_50%,rgba(255,255,255,0)_100%)]" />
-        </div>
 
         <div className="absolute inset-0 flex items-start">
           {/* The scrim releases before the image's right half so the banner reads as an asset, not a dark panel. */}
