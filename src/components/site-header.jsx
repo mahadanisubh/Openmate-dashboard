@@ -38,8 +38,10 @@ export default function SiteHeader({ overlay = false, signedIn = false }) {
         scrolled ? 'border-line bg-paper/85 backdrop-blur' : 'border-transparent bg-paper'
       }`;
   const pad = overlay ? 'w-full px-6 sm:px-10 lg:px-16' : 'mx-auto max-w-6xl px-5 sm:px-8';
-  const brandTone = overlay ? 'text-white' : 'text-ink';
-  const linkTone = overlay ? 'text-white/85 hover:text-white' : 'text-muted hover:text-ink';
+  const brandTone = overlay ? 'text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]' : 'text-ink';
+  const linkTone = overlay
+    ? 'text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)] hover:text-white'
+    : 'text-muted hover:text-ink';
 
   // The single primary action: signed-in visitors return to their dashboard, everyone else starts Create Assistant.
   const cta = signedIn
@@ -50,16 +52,10 @@ export default function SiteHeader({ overlay = false, signedIn = false }) {
     <header className={shell}>
       {overlay && (
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-ink-panel/75 via-ink-panel/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-ink-panel/90 via-ink-panel/45 to-transparent"
           aria-hidden="true"
         />
       )}
-
-      {/* A hairline of brand colour so the nav reads as part of the product, not a plain strip. */}
-      <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgba(15,122,90,0.55),rgba(13,148,136,0.55),transparent)] ${overlay ? 'opacity-40' : 'opacity-100'}`}
-        aria-hidden="true"
-      />
 
       <div className={`${pad} flex items-center gap-6 py-4`}>
         <a href={home} className={`group flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight ${brandTone}`}>
@@ -103,13 +99,9 @@ export default function SiteHeader({ overlay = false, signedIn = false }) {
           )}
           <a
             href={cta.href}
-            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-accent to-mint px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_26px_-10px_rgba(15,122,90,0.95)] ring-1 ring-white/20 transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors duration-200 hover:bg-accent-hover"
           >
-            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] transition-transform duration-500 group-hover:translate-x-full" aria-hidden="true" />
             {cta.label}
-            <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.9">
-              <path d="M4 10h11M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </a>
         </div>
 
@@ -161,7 +153,7 @@ export default function SiteHeader({ overlay = false, signedIn = false }) {
             )}
             <a
               href={cta.href}
-              className="mt-2 rounded-full bg-gradient-to-r from-accent to-mint px-4 py-2.5 text-center text-sm font-semibold text-white shadow-[0_10px_26px_-10px_rgba(15,122,90,0.95)]"
+              className="mt-2 rounded-full bg-accent px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               onClick={() => setOpen(false)}
             >
               {cta.label}

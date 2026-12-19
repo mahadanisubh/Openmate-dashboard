@@ -8,6 +8,9 @@ export default function VideoModal({ src = '/video.mp4', triggerLabel = 'See how
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const videoRef = useRef(null);
+  const triggerRef = useRef(null);
+  const closeRef = useRef(null);
+  const restoreFocusRef = useRef(null);
   const panelId = useId();
 
   // A srcdoc iframe inherits the host origin, so a document.cookie read here is the parent
@@ -16,11 +19,20 @@ export default function VideoModal({ src = '/video.mp4', triggerLabel = 'See how
     setMounted(true);
   }, []);
 
-  const close = useCallback(() => {
-    setOpen(false);
+  const openModal = useCallback(() => {
+    restoreFocusRef.current = document.activeElement;
+    setOpen(true);
   }, []);
 
-  // Esc closes, and a focused trap keeps keyboard users from tabbing into the page behind it.
+  const close = useCallback(() => {
+    setOpen(false);
+    const previous = restoreFocusRef.current;
+    if (previous && typeof previous.focus === 'function') {
+      requestAnimationFrame(() => previous.focus());
+    }
+  }, []);
+
+  // Esc closes, and focus moves into the dialog on open.
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
@@ -30,7 +42,11 @@ export default function VideoModal({ src = '/video.mp4', triggerLabel = 'See how
       }
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const focusFrame = requestAnimationFrame(() => closeRef.current?.focus());
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      cancelAnimationFrame(focusFrame);
+    };
   }, [open, close]);
 
   // The video element is mounted only while open, so its network request never starts until the
@@ -38,9 +54,10 @@ export default function VideoModal({ src = '/video.mp4', triggerLabel = 'See how
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/20"
+        onClick={openModal}
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors duration-200 hover:border-white/60 hover:bg-white/20"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <circle cx="10" cy="10" r="7" />
@@ -82,6 +99,7 @@ export default function VideoModal({ src = '/video.mp4', triggerLabel = 'See how
                           How OpenMate works
                         </p>
                         <button
+                          ref={closeRef}
                           type="button"
                           onClick={close}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"

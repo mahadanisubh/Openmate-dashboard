@@ -4,9 +4,9 @@ const COLUMNS = [
     title: 'Product',
     links: [
       { label: 'Overview', href: '/#top' },
-      { label: 'How it works', href: '/#usecases' },
+      { label: 'How it works', href: '/#how-it-works' },
       { label: 'Pricing', href: '/pricing' },
-      { label: 'Live example', href: '/#top' },
+      { label: 'Live example', href: '/#live-example' },
     ],
   },
   {
@@ -53,7 +53,7 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} OpenMate. All rights reserved.</p>
           <p>Simple for owners. Transparent for builders. Flexible for agencies.</p>
         </div>

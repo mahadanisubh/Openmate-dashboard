@@ -2,14 +2,14 @@ import Reveal from './reveal.jsx';
 import ScrollWeight from './scroll-weight.jsx';
 
 const REASONS = [
-  { title: 'Simple to launch', body: 'One script puts the assistant on your website. No complicated support platform required.', icon: 'bolt', color: 'accent' },
-  { title: 'Uses your business knowledge', body: 'OpenMate answers from the information you provide — not a generic chatbot experience.', icon: 'book', color: 'sun' },
-  { title: 'Available around the clock', body: 'Your website keeps answering questions when your team isn’t online.', icon: 'clock', color: 'mint' },
-  { title: 'Encrypted by default', body: 'Document text is encrypted with AES-256-GCM at rest, under a separate key for every tenant.', icon: 'lock', color: 'mint' },
-  { title: 'Built for small businesses', body: 'You don’t need an enterprise support team or a large software budget.', icon: 'store', color: 'berry' },
-  { title: 'Works with your brand', body: 'Make the assistant feel like part of your website, not another company’s product.', icon: 'brush', color: 'sun' },
-  { title: 'Built for agencies', body: 'Deploy assistants for multiple businesses and offer them as part of client services.', icon: 'layers', color: 'accent' },
-  { title: 'Built to stay live', body: 'The assistant is served from the edge and falls back to cached content if the API is ever down.', icon: 'shield', color: 'accent' },
+  { title: 'Simple to launch', body: 'One script puts the assistant on your website. No complicated support platform required.', icon: 'bolt' },
+  { title: 'Uses your business knowledge', body: 'OpenMate answers from the information you provide — not a generic chatbot experience.', icon: 'book' },
+  { title: 'Available around the clock', body: 'Your website keeps answering questions when your team isn’t online.', icon: 'clock' },
+  { title: 'Encrypted by default', body: 'Document text is encrypted with AES-256-GCM at rest, under a separate key for every tenant.', icon: 'lock' },
+  { title: 'Built for small businesses', body: 'You don’t need an enterprise support team or a large software budget.', icon: 'store' },
+  { title: 'Works with your brand', body: 'Make the assistant feel like part of your website, not another company’s product.', icon: 'brush' },
+  { title: 'Built for agencies', body: 'Deploy assistants for multiple businesses and offer them as part of client services.', icon: 'layers' },
+  { title: 'Built to stay live', body: 'The assistant is served from the edge and falls back to cached content if the API is ever down.', icon: 'shield' },
 ];
 
 const PATHS = {
@@ -23,49 +23,34 @@ const PATHS = {
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z',
 };
 
-const CHIP = {
-  accent: 'bg-accent-soft text-accent',
-  sun: 'bg-sun-soft text-sun',
-  mint: 'bg-mint-soft text-mint',
-  berry: 'bg-berry-soft text-berry',
-};
-
 export default function WhyOpenMate() {
   return (
-    <section className="border-y border-line bg-surface">
+    <section className="bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <Reveal>
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-mint">
-            <span className="h-px w-8 bg-gradient-to-r from-mint to-accent" />
-            Why OpenMate
-          </span>
-        </Reveal>
-        <Reveal delay={0.04}>
           <ScrollWeight from={500} to={800}>
-            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
+            <h2 className="max-w-3xl break-words font-display text-2xl leading-[1.08] tracking-tight sm:text-5xl">
               Business-focused from the <span className="text-mint">first script tag</span>
             </h2>
           </ScrollWeight>
         </Reveal>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {REASONS.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.06}>
-              <div className="group h-full rounded-2xl border border-line bg-paper/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:bg-surface hover:shadow-[0_22px_50px_-32px_rgba(31,26,20,0.5)]">
-                <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${CHIP[r.color]} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d={PATHS[r.icon]} />
-                  </svg>
-                </span>
-                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight">{r.title}</h3>
+              <div>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={PATHS[r.icon]} />
+                </svg>
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight">{r.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
               </div>
             </Reveal>

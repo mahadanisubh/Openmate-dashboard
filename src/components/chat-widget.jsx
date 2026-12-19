@@ -143,7 +143,7 @@ export default function ChatWidget({ script, title = 'OpenMate', subtitle = 'Ass
 
       {/* input (decorative, disabled) */}
       <div className="flex items-center gap-2 border-t border-line bg-surface px-3 py-3">
-        <div className="flex-1 rounded-full border border-line bg-paper px-4 py-2 text-sm text-faint">
+        <div className="flex-1 rounded-full border border-line bg-paper px-4 py-2 text-sm text-muted">
           Ask a question…
         </div>
         <span

@@ -1,8 +1,8 @@
-import ScrollProgress from '../src/components/scroll-progress.jsx';
-import WaterBand from '../src/components/water-band.jsx';
 import SiteHeader from '../src/components/site-header.jsx';
 import Hero from '../src/components/hero.jsx';
+import HowItWorks from '../src/components/how-it-works.jsx';
 import Marquee from '../src/components/marquee.jsx';
+import LiveExample from '../src/components/live-example.jsx';
 import UseCases from '../src/components/use-cases.jsx';
 import WhyOpenMate from '../src/components/why-openmate.jsx';
 import BeforeAfter from '../src/components/before-after.jsx';
@@ -22,7 +22,6 @@ export default async function Page() {
   const signedIn = await hasSession();
   return (
     <div className="relative min-h-screen text-ink">
-      <ScrollProgress />
       <a
         href="#usecases"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
@@ -32,8 +31,9 @@ export default async function Page() {
       <SiteHeader overlay signedIn={signedIn} />
       <main>
         <Hero signedIn={signedIn} />
-        <WaterBand />
+        <HowItWorks />
         <Marquee />
+        <LiveExample />
         <UseCases />
         <WhyOpenMate />
         <BeforeAfter />
@@ -41,7 +41,7 @@ export default async function Page() {
         {/* <ProofPrivacy /> */}
         {/* <Numbers /> */}
         {/* <ForAgencies /> */}
-        <FinalCta />
+        <FinalCta signedIn={signedIn} />
       </main>
       <SiteFooter />
     </div>
