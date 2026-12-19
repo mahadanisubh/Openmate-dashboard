@@ -1,4 +1,3 @@
-import AmbientBackdrop from '../src/components/ambient-backdrop.jsx';
 import ScrollProgress from '../src/components/scroll-progress.jsx';
 import WaterBand from '../src/components/water-band.jsx';
 import SiteHeader from '../src/components/site-header.jsx';
@@ -23,7 +22,6 @@ export default async function Page() {
   const signedIn = await hasSession();
   return (
     <div className="relative min-h-screen text-ink">
-      <AmbientBackdrop />
       <ScrollProgress />
       <a
         href="#usecases"
